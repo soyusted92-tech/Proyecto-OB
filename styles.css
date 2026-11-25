@@ -1,0 +1,80 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #ffffff;
+  background: #071629;
+  line-height: 1.5;
+  font-synthesis: none;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 9px; padding: .65rem 1rem; font-weight: 650; }
+:focus-visible { outline: 3px solid #8bcaff; outline-offset: 3px; }
+.topbar { background: #132942; border-bottom: 1px solid #304968; }
+.hero, main, .topbar-inner { width: min(1100px, calc(100% - 32px)); margin: auto; }
+.topbar-inner, .brand, .section-header, .card-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.topbar-inner { min-height: 72px; }
+.brand { font-size: 1.25rem; font-weight: 800; gap: .6rem; }
+.mark { width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; object-fit: contain; }
+.demo, .zone { font-size: .875rem; color: #ffffff; }
+.hero { margin-top: 2rem; }
+main { padding-bottom: 4rem; }
+.hero {
+  display: flex; align-items: start; justify-content: space-between; gap: 2rem;
+  padding: clamp(1.25rem, 5vw, 3rem); border-radius: 22px;
+  background: linear-gradient(115deg, #102744, #17395e); color: #fff;
+}
+.eyebrow { color: #ffffff; font-size: .875rem; font-weight: 750; letter-spacing: .09em; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin: .5rem 0 .75rem; letter-spacing: -.04em; }
+.hero p:last-child { color: #ffffff; }
+.hero-sidebar, .shift-selectors { display: grid; gap: .75rem; }
+.hero-sidebar { width: min(100%, 20rem); flex-shrink: 0; }
+.shift-selectors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.shift-selectors select { min-width: 0; padding-inline: .5rem; }
+.stats { display: flex; gap: .75rem; margin: 0; }
+.stats div { background: #ffffff18; border: 1px solid #ffffff32; border-radius: 12px; padding: .75rem 1rem; }
+.stats dt { font-size: .875rem; }
+.stats dd { font-size: 2rem; margin: 0; font-weight: 750; }
+nav a { border-radius: 9px; padding: .65rem 1rem; font-weight: 650; text-decoration: none; }
+nav, .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+nav { margin: 1.5rem 0; border-bottom: 1px solid #304968; padding-bottom: .5rem; }
+nav a, .filters button, .secondary { background: transparent; color: #ffffff; }
+nav a[aria-current], .filters button[aria-pressed="true"] { background: #244a73; color: #ffffff; }
+.filters { margin: 1rem 0; }
+.primary { color: white; background: #235a92; }
+.primary:hover { background: #2b659d; }
+.secondary { border: 1px solid #587492; margin-top: auto; align-self: start; }
+.secondary:hover { background: #233d5c; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 1rem; }
+article, .panel { background: #132942; border: 1px solid #304968; border-radius: 14px; padding: 1.25rem; }
+article { display: flex; flex-direction: column; gap: .8rem; overflow-wrap: anywhere; }
+.zone { font-weight: 700; }
+.status { background: #624418; color: #ffffff; padding: .2rem .6rem; border-radius: 20px; font-size: .875rem; }
+.status.done { background: #245144; color: #ffffff; }
+.card-actions { display: flex; align-items: center; gap: .5rem; }
+.delete-incident {
+  display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  background: #692e39; color: #ffffff; font-size: 1.25rem; line-height: 1;
+}
+.delete-incident:hover { background: #823747; }
+.next { color: #ffffff; margin-bottom: .4rem; }
+.next strong { display: block; }
+.panel { max-width: 720px; }
+form, label { display: grid; gap: .6rem; }
+form, .panel > label { margin: 1rem 0; }
+form { gap: 1rem; }
+label { font-weight: 650; }
+input, select, textarea {
+  width: 100%; border: 1px solid #587492; border-radius: 8px; padding: .65rem .8rem;
+  background: #132942; color: #ffffff; font-weight: 400;
+}
+textarea { resize: vertical; }
+form button { justify-self: start; }
+.notice, .loading { padding: 1rem; }
+.panel > [role="status"] { margin-top: .75rem; }
+@media (max-width: 650px) {
+  .hero { flex-direction: column; align-items: start; gap: 1rem; }
+  .section-header { align-items: start; flex-direction: column; }
+}
