@@ -17,7 +17,11 @@ button { cursor: pointer; border: 0; border-radius: 9px; padding: .65rem 1rem; f
 .topbar-inner { min-height: 72px; }
 .brand { font-size: 1.25rem; font-weight: 800; gap: .6rem; }
 .mark { width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; object-fit: contain; }
-.demo, .zone { font-size: .875rem; color: #ffffff; }
+.topbar-inner { flex-wrap: wrap; padding-block: .75rem; }
+.topbar-tools, .topbar-tools .language-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.topbar-tools { font-size: .875rem; gap: 1rem; }
+.language-picker select { width: auto; padding: .4rem .6rem; }
+.zone { font-size: .875rem; color: #ffffff; }
 .hero { margin-top: 2rem; }
 main { padding-bottom: 4rem; }
 .hero {

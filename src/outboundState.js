@@ -1,4 +1,5 @@
 import { computed, reactive, ref, watch } from 'vue'
+import { t } from './language.js'
 
 const storageKey = 'cambio-de-turno-outbound-incidencias-v1'
 const shiftsKey = 'cambio-de-turno-outbound-turnos-v1'
@@ -27,7 +28,7 @@ watch(items, (value) => {
 
 const filters = ['Todas', 'Pendientes', 'Resueltas']
 const zones = ['SHIP', 'PACK TO REBIN', 'AFE', 'SINGLE', 'DAMAGE OB']
-const shifts = ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9', 'O10']
+const shifts = ['Mañana', 'Tarde', 'Noche']
 const handover = reactive({ outgoing: '', incoming: '' })
 const shiftsStorageError = ref(false)
 try {
@@ -56,14 +57,14 @@ const visible = computed(() => {
   return items.value
 })
 const summary = computed(() => {
-  if (!pending.value.length) return 'Cambio de turno\n\nNo quedan incidencias pendientes.'
+  if (!pending.value.length) return [t('handover'), t('nonePending')].join('\n\n')
   const summaryZones = new Set([...zones, ...pending.value.map((item) => item.zone)])
   const details = [...summaryZones].map((zone) => {
     const notes = pending.value.filter((item) => item.zone === zone)
     if (!notes.length) return ''
-    return [zone, ...notes.map((item) => `• ${item.title}\n  Siguiente paso: ${item.next}`)].join('\n')
+    return [zone, ...notes.map((item) => `• ${item.title}\n  ${t('next')}: ${item.next}`)].join('\n')
   }).filter(Boolean)
-  return ['Cambio de turno', `Incidencias pendientes: ${pending.value.length}`, ...details].join('\n\n')
+  return [t('handover'), `${t('pendingCount')}: ${pending.value.length}`, ...details].join('\n\n')
 })
 
 function addIncident() {

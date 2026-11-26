@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../language.js'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { form, zones, addIncident } from '../outboundState.js'
@@ -8,7 +9,7 @@ const message = ref('')
 
 function add() {
   if (!zones.includes(form.zone) || !form.title || !form.next) {
-    message.value = 'Selecciona una zona y describe qué ha pasado y qué queda por hacer.'
+    message.value = 'invalid'
     return
   }
   addIncident()
@@ -18,22 +19,22 @@ function add() {
 
 <template>
 <section class="panel" aria-labelledby="new-heading">
-  <h2 id="new-heading">Nueva incidencia</h2>
+  <h2 id="new-heading">{{ t('create') }}</h2>
   <form @submit.prevent="add">
-    <label>Zona
+    <label>{{ t('zone') }}
       <select v-model="form.zone" required>
-        <option value="" disabled>Selecciona una zona</option>
+        <option value="" disabled>{{ t('chooseZone') }}</option>
         <option v-for="zone in zones" :key="zone">{{ zone }}</option>
       </select>
     </label>
-    <label>¿Qué ha pasado?
-      <input v-model.trim="form.title" required maxlength="100" placeholder="Ej. Se agotaron las cajas medianas">
+    <label>{{ t('what') }}
+      <input v-model.trim="form.title" required maxlength="100" :placeholder="t('whatExample')">
     </label>
-    <label>¿Qué queda por hacer?
-      <textarea v-model.trim="form.next" required maxlength="300" rows="4" placeholder="Ej. Pedir reposición antes de iniciar la preparación"></textarea>
+    <label>{{ t('nextQuestion') }}
+      <textarea v-model.trim="form.next" required maxlength="300" rows="4" :placeholder="t('nextExample')"></textarea>
     </label>
-    <p v-if="message" role="status">{{ message }}</p>
-    <button class="primary" type="submit">Guardar incidencia</button>
+    <p v-if="message" role="status">{{ t(message) }}</p>
+    <button class="primary" type="submit">{{ t('save') }}</button>
   </form>
 </section>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../language.js'
 import { ref } from 'vue'
 import { summary } from '../outboundState.js'
 
@@ -8,22 +9,22 @@ const summaryField = ref(null)
 async function copySummary() {
   try {
     await navigator.clipboard.writeText(summary.value)
-    message.value = 'Resumen copiado.'
+    message.value = 'copied'
   } catch {
     summaryField.value?.focus()
     summaryField.value?.select()
-    message.value = 'El texto está seleccionado. Pulsa Ctrl+C para copiarlo.'
+    message.value = 'copyFallback'
   }
 }
 </script>
 
 <template>
 <section class="panel" aria-labelledby="summary-heading">
-  <h2 id="summary-heading">Resumen de turno</h2>
-  <label>Texto para entregar al siguiente turno
+  <h2 id="summary-heading">{{ t('summaryTitle') }}</h2>
+  <label>{{ t('summaryText') }}
     <textarea ref="summaryField" :value="summary" readonly rows="9"></textarea>
   </label>
-  <button class="primary" @click="copySummary">Copiar resumen</button>
-  <p v-if="message" role="status">{{ message }}</p>
+  <button class="primary" @click="copySummary">{{ t('copy') }}</button>
+  <p v-if="message" role="status">{{ t(message) }}</p>
 </section>
 </template>
