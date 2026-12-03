@@ -1,5 +1,7 @@
 <script setup>
-import { handover, shifts, pending, resolved } from '../outboundState.js'
+import { useOutboundStore, shifts } from '../stores/outbound.js'
+
+const store = useOutboundStore()
 </script>
 
 <template>
@@ -18,21 +20,21 @@ import { handover, shifts, pending, resolved } from '../outboundState.js'
   <div class="hero-sidebar">
     <div class="shift-selectors">
       <label>Turno saliente
-        <select v-model="handover.outgoing">
+          <select v-model="store.handover.outgoing" @change="store.persist()">
           <option value="">Selecciona un turno</option>
           <option v-for="shift in shifts" :key="shift">{{ shift }}</option>
         </select>
       </label>
       <label>Turno entrante
-        <select v-model="handover.incoming">
+          <select v-model="store.handover.incoming" @change="store.persist()">
           <option value="">Selecciona un turno</option>
           <option v-for="shift in shifts" :key="shift">{{ shift }}</option>
         </select>
       </label>
     </div>
     <dl class="stats">
-      <div><dt>Pendientes</dt><dd>{{ pending.length }}</dd></div>
-      <div><dt>Resueltas</dt><dd>{{ resolved.length }}</dd></div>
+      <div><dt>Pendientes</dt><dd>{{ store.pending.length }}</dd></div>
+      <div><dt>Resueltas</dt><dd>{{ store.resolved.length }}</dd></div>
     </dl>
   </div>
 </section>
