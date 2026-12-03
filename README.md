@@ -13,7 +13,7 @@ Abre la dirección que muestra Vite. Usa npm run build para compilar y npm run p
 
 ## Estructura
 
-- src/views contiene Incidencias, Registrar y Resumen.
+- src/views contiene Tareas, Registrar y Resumen.
 - src/components contiene el encabezado y la tarjeta de incidencia.
 - src/router.js define las rutas y permite usar Atrás y Adelante.
 - src/outboundState.js gestiona las incidencias, los turnos y el guardado local.
